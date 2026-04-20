@@ -1,0 +1,11 @@
+res://scenes/levels/level_1.tscn
+res://scripts/managers/level_2.gd
+res://scenes/levels/level_2.tscn
+res://scenes/level_select.tscn
+res://scenes/guide.tscn
+res://scenes/levels/level_3.tscn
+res://scenes/SignalSource.tscn
+res://scenes/levels/level_4.tscn
+res://scenes/levels/level_5.tscn
+res://scenes/more.tscn
+res://scenes/main_menu.tscn

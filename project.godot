@@ -1,0 +1,44 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="PuzzleWaves"
+config/description="Головоломки: волновые и колебательные процессы"
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.4")
+
+[autoload]
+
+GameManager="*res://scripts/managers/game_manager.gd"
+
+[display]
+
+window/stretch/mode="canvas_items"
+
+[game]
+
+tutorial_passed=true
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[layer_names]
+
+2d_physics/layer_1="walls"
+2d_physics/layer_2="game_elements"
+2d_physics/layer_3="triggers"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

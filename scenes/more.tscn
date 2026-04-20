@@ -1,0 +1,114 @@
+[gd_scene load_steps=13 format=3 uid="uid://bnj7pqhly56ey"]
+
+[ext_resource type="Script" uid="uid://cu46he46tubfw" path="res://scripts/cosmetical/text_swim.gd" id="1_s4ntc"]
+[ext_resource type="Texture2D" uid="uid://d1sn8uys2318" path="res://sprites/backgrounds/background.png" id="2_m2s5j"]
+[ext_resource type="FontFile" uid="uid://c1dxq0n6d8ptl" path="res://fonts/Akedopikuseru-Regular.otf" id="3_06wm6"]
+[ext_resource type="Texture2D" uid="uid://ch36yn07pak8n" path="res://sprites/buttons/back.png" id="4_idmvn"]
+[ext_resource type="Texture2D" uid="uid://cxxmuuyrlfmdr" path="res://sprites/buttons/back_pressed.png" id="5_rk241"]
+[ext_resource type="Texture2D" uid="uid://dvu41r2b38tde" path="res://sprites/planets/earth.png" id="6_ka6oo"]
+[ext_resource type="Script" uid="uid://cne2lsu7adww2" path="res://scripts/spining.gd" id="7_4j3q4"]
+[ext_resource type="Texture2D" uid="uid://b0546h7wujw67" path="res://sprites/planets/planet1.png" id="9_hfksd"]
+[ext_resource type="Texture2D" uid="uid://ccbrx82pg1l" path="res://sprites/planets/planet_2.png" id="9_i5h5y"]
+[ext_resource type="Texture2D" uid="uid://bm7a8vn20svw1" path="res://sprites/planets/pixil-frame-0 (3).png" id="10_7lkqo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rif6e"]
+font = ExtResource("3_06wm6")
+font_size = 11
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 17
+
+[sub_resource type="GDScript" id="GDScript_s4ntc"]
+script/source = "extends TextureButton
+
+
+func _on_button_down() -> void:
+	GameManager.go_to_menu()
+"
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -10
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.12592, 1)
+texture = ExtResource("2_m2s5j")
+
+[node name="TitleLabel" type="Label" parent="."]
+z_index = 777
+texture_filter = 1
+layout_mode = 1
+offset_left = 12.0
+offset_top = 2.0
+offset_right = 755.0
+offset_bottom = 139.0
+scale = Vector2(1.53317, 1.53317)
+size_flags_horizontal = 4
+text = "Спрайт космической станции - Иван Щербак
+Все остальные спрайты, UI и UX - Владислав Комлев
+Team Lead - Иван Щербак
+Backend - Лукьянов Денис, Щербак Иван
+Авторы идеи, Дизайн уровней - Демина Алена, Карагеур Таисия
+Тестировка, дизайн уровней - Бархотова Анастасия
+"
+label_settings = SubResource("LabelSettings_rif6e")
+horizontal_alignment = 1
+script = ExtResource("1_s4ntc")
+
+[node name="back" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -568.0
+offset_top = 247.0
+offset_right = -537.875
+offset_bottom = 265.235
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.7587, 3.7587)
+texture_normal = ExtResource("4_idmvn")
+texture_pressed = ExtResource("5_rk241")
+ignore_texture_size = true
+script = SubResource("GDScript_s4ntc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(755, 288)
+scale = Vector2(3.5009, 3.5009)
+texture = ExtResource("6_ka6oo")
+script = ExtResource("7_4j3q4")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1005, 162)
+scale = Vector2(3.5009, 3.5009)
+texture = ExtResource("10_7lkqo")
+script = ExtResource("7_4j3q4")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(526, 419)
+scale = Vector2(3.5009, 3.5009)
+texture = ExtResource("9_hfksd")
+script = ExtResource("7_4j3q4")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(137, 140)
+scale = Vector2(3.5009, 3.5009)
+texture = ExtResource("9_i5h5y")
+script = ExtResource("7_4j3q4")
+
+[connection signal="button_down" from="back" to="back" method="_on_button_down"]

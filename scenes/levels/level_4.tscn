@@ -1,0 +1,248 @@
+[gd_scene load_steps=22 format=3 uid="uid://dvtswwm8cgrtt"]
+
+[ext_resource type="Script" uid="uid://66euwa0ge4br" path="res://scripts/managers/level_2.gd" id="1_ov8fk"]
+[ext_resource type="Texture2D" uid="uid://cij3e1g8jcuv6" path="res://sprites/backgrounds/bg.png" id="2_1bx01"]
+[ext_resource type="FontFile" uid="uid://c1dxq0n6d8ptl" path="res://fonts/Akedopikuseru-Regular.otf" id="3_vq5n0"]
+[ext_resource type="Texture2D" uid="uid://bm34gg0br40k4" path="res://sprites/buttons/run_wave.png" id="4_xt2o7"]
+[ext_resource type="Texture2D" uid="uid://kmm3iyb8kj16" path="res://sprites/buttons/run_wave_pressed.png" id="5_beuva"]
+[ext_resource type="Texture2D" uid="uid://b0546h7wujw67" path="res://sprites/planets/planet1.png" id="6_05se8"]
+[ext_resource type="Script" uid="uid://cne2lsu7adww2" path="res://scripts/spining.gd" id="7_vq5n0"]
+[ext_resource type="Texture2D" uid="uid://dvu41r2b38tde" path="res://sprites/planets/earth.png" id="9_lc5pf"]
+[ext_resource type="Script" uid="uid://b6gowapxpxnpp" path="res://scripts/wave.gd" id="10_0n65g"]
+[ext_resource type="PackedScene" uid="uid://baki217ivtgml" path="res://scenes/SignalSource.tscn" id="11_pmra4"]
+[ext_resource type="Texture2D" uid="uid://uokqpknwxarg" path="res://sprites/buttons/slot.png" id="11_uyomx"]
+[ext_resource type="Texture2D" uid="uid://v56wkcx07xhn" path="res://sprites/buttons/play_button.png" id="12_io455"]
+[ext_resource type="Texture2D" uid="uid://bm7a8vn20svw1" path="res://sprites/planets/pixil-frame-0 (3).png" id="13_1bx01"]
+[ext_resource type="Texture2D" uid="uid://d4kyie563r2tn" path="res://sprites/buttons/play_button_pressed.png" id="13_suy3i"]
+[ext_resource type="Script" uid="uid://vx1wxe18grgj" path="res://scripts/modifier.gd" id="14_8hw10"]
+[ext_resource type="Texture2D" uid="uid://nctnrm7jjfwk" path="res://sprites/ships/phase.png" id="15_1bx01"]
+[ext_resource type="Texture2D" uid="uid://co5ljtdkrmini" path="res://sprites/ships/gainer_on.png" id="15_1s8bw"]
+[ext_resource type="Texture2D" uid="uid://dq2s66tcjdohf" path="res://sprites/ships/damper_on.png" id="16_seltb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_yeqhl"]
+font = ExtResource("3_vq5n0")
+font_size = 22
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 17
+
+[sub_resource type="LabelSettings" id="LabelSettings_qvdyg"]
+font = ExtResource("3_vq5n0")
+
+[sub_resource type="LabelSettings" id="LabelSettings_aa7l8"]
+font = ExtResource("3_vq5n0")
+
+[node name="Level4" type="Node2D"]
+script = ExtResource("1_ov8fk")
+target_min = 12.0
+target_max = 16.0
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -10
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.12592, 1)
+texture = ExtResource("2_1bx01")
+
+[node name="Guidline" type="Label" parent="."]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 112.5
+offset_top = 32.0
+offset_right = 1018.5
+offset_bottom = 209.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+label_settings = SubResource("LabelSettings_yeqhl")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="run_wave" type="TextureButton" parent="."]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 512.0
+offset_top = 560.0
+offset_right = 542.12
+offset_bottom = 578.235
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.745, 4.745)
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_xt2o7")
+texture_pressed = ExtResource("5_beuva")
+ignore_texture_size = true
+
+[node name="Receiver" type="Node2D" parent="."]
+position = Vector2(928, 350)
+
+[node name="Earth" type="Sprite2D" parent="Receiver"]
+texture_filter = 1
+scale = Vector2(2.72, 2.72)
+texture = ExtResource("9_lc5pf")
+script = ExtResource("7_vq5n0")
+
+[node name="Wave" type="Node2D" parent="."]
+position = Vector2(360, 360)
+script = ExtResource("10_0n65g")
+
+[node name="Line2D" type="Line2D" parent="Wave"]
+width = 4.48
+default_color = Color(0, 0.513147, 0.513147, 0.721569)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+offset_top = 488.0
+offset_right = 40.0
+offset_bottom = 528.0
+scale = Vector2(6.28, 3.88)
+
+[node name="Source_label" type="Label" parent="CanvasLayer/Panel"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+scale = Vector2(0.162257, 0.270538)
+label_settings = SubResource("LabelSettings_qvdyg")
+
+[node name="Signal_label" type="Label" parent="CanvasLayer/Panel"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 12.3711
+offset_right = 238.0
+offset_bottom = 36.3711
+scale = Vector2(0.162257, 0.270538)
+label_settings = SubResource("LabelSettings_qvdyg")
+
+[node name="Target_label" type="Label" parent="CanvasLayer/Panel"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 22.6804
+offset_right = 238.0
+offset_bottom = 46.6804
+scale = Vector2(0.162257, 0.270538)
+label_settings = SubResource("LabelSettings_qvdyg")
+
+[node name="Inventory" type="Node2D" parent="."]
+position = Vector2(800, 595)
+scale = Vector2(1, 1.2)
+
+[node name="Slot1" type="Sprite2D" parent="Inventory"]
+z_index = -2
+texture_filter = 1
+position = Vector2(8, 0)
+scale = Vector2(4.00409, 4.00409)
+texture = ExtResource("11_uyomx")
+
+[node name="Slot2" type="Sprite2D" parent="Inventory"]
+z_index = -2
+texture_filter = 1
+position = Vector2(126, 0)
+scale = Vector2(4.00409, 4.00409)
+texture = ExtResource("11_uyomx")
+
+[node name="Slot3" type="Sprite2D" parent="Inventory"]
+z_index = -2
+texture_filter = 1
+position = Vector2(244, 0)
+scale = Vector2(4.00409, 4.00409)
+texture = ExtResource("11_uyomx")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+
+[node name="WinLabel" type="Label" parent="CanvasLayer2"]
+z_index = 5
+texture_filter = 1
+offset_left = 400.0
+offset_top = 272.0
+offset_right = 528.0
+offset_bottom = 296.0
+scale = Vector2(2.6, 2.6)
+text = "ПОБЕДА!"
+label_settings = SubResource("LabelSettings_aa7l8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinButton" type="TextureButton" parent="CanvasLayer2"]
+z_index = 5
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -4.0
+offset_right = -65.88
+offset_bottom = 14.235
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.745, 4.745)
+texture_normal = ExtResource("12_io455")
+texture_pressed = ExtResource("13_suy3i")
+ignore_texture_size = true
+
+[node name="Dim" type="ColorRect" parent="CanvasLayer2"]
+offset_right = 40.0
+offset_bottom = 700.0
+scale = Vector2(28.72, 1)
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="SourceA" parent="." instance=ExtResource("11_pmra4")]
+position = Vector2(128, 93)
+power = 70.0
+
+[node name="Sprite2D" type="Sprite2D" parent="SourceA"]
+z_index = -1
+texture_filter = 1
+position = Vector2(170, 378)
+scale = Vector2(2.36251, 2.36251)
+texture = ExtResource("6_05se8")
+script = ExtResource("7_vq5n0")
+
+[node name="SourceB" parent="." instance=ExtResource("11_pmra4")]
+position = Vector2(138, -209)
+
+[node name="Sprite2D" type="Sprite2D" parent="SourceB"]
+z_index = -1
+texture_filter = 1
+position = Vector2(170, 378)
+scale = Vector2(2.36251, 2.36251)
+texture = ExtResource("13_1bx01")
+script = ExtResource("7_vq5n0")
+
+[node name="Modifier" type="Node2D" parent="."]
+position = Vector2(801, 599)
+script = ExtResource("14_8hw10")
+multiplier = 0.5
+
+[node name="Sprite2D" type="Sprite2D" parent="Modifier"]
+texture_filter = 1
+texture = ExtResource("16_seltb")
+
+[node name="Modifier2" type="Node2D" parent="."]
+position = Vector2(1038, 599)
+script = ExtResource("14_8hw10")
+multiplier = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Modifier2"]
+texture_filter = 1
+texture = ExtResource("15_1s8bw")
+
+[node name="Phaser" type="Node2D" parent="."]
+position = Vector2(922, 600)
+script = ExtResource("14_8hw10")
+is_phase = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Phaser"]
+texture_filter = 1
+texture = ExtResource("15_1bx01")

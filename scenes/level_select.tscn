@@ -1,0 +1,206 @@
+[gd_scene load_steps=19 format=3 uid="uid://byfhpqu3inj0f"]
+
+[ext_resource type="Script" uid="uid://clgvi4kdf6to5" path="res://scripts/level_select.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d1sn8uys2318" path="res://sprites/backgrounds/background.png" id="2_p0wlc"]
+[ext_resource type="FontFile" uid="uid://c1dxq0n6d8ptl" path="res://fonts/Akedopikuseru-Regular.otf" id="3_2epne"]
+[ext_resource type="Texture2D" uid="uid://d04rl3c077rl0" path="res://sprites/buttons/1_pressed.png" id="3_u4mbh"]
+[ext_resource type="Texture2D" uid="uid://rqyw8aj57h7l" path="res://sprites/buttons/1_button.png" id="4_chg43"]
+[ext_resource type="Texture2D" uid="uid://55nfwgy27000" path="res://sprites/buttons/2_button.png" id="4_u4mbh"]
+[ext_resource type="Texture2D" uid="uid://b0outonlrx2jv" path="res://sprites/buttons/2_pressed.png" id="5_rovvv"]
+[ext_resource type="Texture2D" uid="uid://g047xrlt6kwl" path="res://sprites/buttons/3_button.png" id="6_0wyvj"]
+[ext_resource type="Texture2D" uid="uid://3ns82gw82esy" path="res://sprites/buttons/3_pressed.png" id="7_0wyvj"]
+[ext_resource type="Texture2D" uid="uid://ci1ij75kcumgo" path="res://sprites/buttons/4_button.png" id="8_n1411"]
+[ext_resource type="Texture2D" uid="uid://dulkxawti6sxe" path="res://sprites/buttons/4_pressed.png" id="9_m4qq5"]
+[ext_resource type="Texture2D" uid="uid://dmbt4vsidfobm" path="res://sprites/buttons/5_button.png" id="10_thf6c"]
+[ext_resource type="Texture2D" uid="uid://yw10irnle0pk" path="res://sprites/buttons/5_pressed.png" id="11_n1411"]
+[ext_resource type="Texture2D" uid="uid://ch36yn07pak8n" path="res://sprites/buttons/back.png" id="14_0wyvj"]
+[ext_resource type="Texture2D" uid="uid://cxxmuuyrlfmdr" path="res://sprites/buttons/back_pressed.png" id="15_m4qq5"]
+[ext_resource type="Texture2D" uid="uid://v56wkcx07xhn" path="res://sprites/buttons/play_button.png" id="16_n1411"]
+[ext_resource type="Texture2D" uid="uid://d4kyie563r2tn" path="res://sprites/buttons/play_button_pressed.png" id="17_vxici"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rif6e"]
+font = ExtResource("3_2epne")
+font_size = 27
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 17
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -10
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.12592, 1)
+texture = ExtResource("2_p0wlc")
+
+[node name="TitleLabel" type="Label" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -301.5
+offset_top = 200.0
+offset_right = 301.5
+offset_bottom = 272.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+text = "выберите уровень"
+label_settings = SubResource("LabelSettings_rif6e")
+horizontal_alignment = 1
+
+[node name="back" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -568.0
+offset_top = -316.0
+offset_right = -537.875
+offset_bottom = -297.765
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3.7587, 3.7587)
+texture_normal = ExtResource("14_0wyvj")
+texture_pressed = ExtResource("15_m4qq5")
+ignore_texture_size = true
+
+[node name="play1" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -448.0
+offset_top = -44.0
+offset_right = -417.88
+offset_bottom = -25.765
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.745, 4.745)
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_chg43")
+texture_pressed = ExtResource("3_u4mbh")
+ignore_texture_size = true
+
+[node name="play2" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -44.0
+offset_right = -225.88
+offset_bottom = -25.765
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.745, 4.745)
+size_flags_horizontal = 4
+texture_normal = ExtResource("4_u4mbh")
+texture_pressed = ExtResource("5_rovvv")
+ignore_texture_size = true
+
+[node name="play3" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -44.0
+offset_right = -33.88
+offset_bottom = -25.765
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.745, 4.745)
+size_flags_horizontal = 4
+texture_normal = ExtResource("6_0wyvj")
+texture_pressed = ExtResource("7_0wyvj")
+ignore_texture_size = true
+
+[node name="play4" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 128.0
+offset_top = -44.0
+offset_right = 158.12
+offset_bottom = -25.765
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.745, 4.745)
+size_flags_horizontal = 4
+texture_normal = ExtResource("8_n1411")
+texture_pressed = ExtResource("9_m4qq5")
+ignore_texture_size = true
+
+[node name="play5" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 320.0
+offset_top = -44.0
+offset_right = 350.12
+offset_bottom = -25.765
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.745, 4.745)
+size_flags_horizontal = 4
+texture_normal = ExtResource("10_thf6c")
+texture_pressed = ExtResource("11_n1411")
+ignore_texture_size = true
+
+[node name="guide" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = 46.0
+offset_right = -38.88
+offset_bottom = 64.235
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4.745, 4.745)
+size_flags_horizontal = 4
+texture_normal = ExtResource("16_n1411")
+texture_pressed = ExtResource("17_vxici")
+ignore_texture_size = true
+
+[connection signal="button_down" from="back" to="." method="_on_back_button_down"]
+[connection signal="button_down" from="play1" to="." method="_on_play_1_button_down"]
+[connection signal="button_down" from="play2" to="." method="_on_play_2_button_down"]
+[connection signal="button_down" from="play3" to="." method="_on_play_3_button_down"]
+[connection signal="button_down" from="play4" to="." method="_on_play_4_button_down"]
+[connection signal="button_down" from="play5" to="." method="_on_play_5_button_down"]
+[connection signal="button_down" from="guide" to="." method="_on_guide_button_down"]

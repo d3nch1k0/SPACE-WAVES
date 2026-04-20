@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://baki217ivtgml"]
+
+[ext_resource type="Script" uid="uid://hd6gs6gj02qg" path="res://scripts/signal_source.gd" id="1_nhnvj"]
+[ext_resource type="Texture2D" uid="uid://c5hj11440272c" path="res://sprites/ships/station.png" id="2_nhnvj"]
+[ext_resource type="Script" uid="uid://brrdyt5o1m5lo" path="res://scripts/cosmetical/station_animation.gd" id="3_mo8cr"]
+[ext_resource type="Script" uid="uid://b6gowapxpxnpp" path="res://scripts/wave.gd" id="5_mo8cr"]
+
+[node name="SignalSource" type="Node2D"]
+script = ExtResource("1_nhnvj")
+
+[node name="Station" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(192, 360)
+scale = Vector2(1.82, 1.82)
+texture = ExtResource("2_nhnvj")
+script = ExtResource("3_mo8cr")
+
+[node name="Wave" type="Node2D" parent="."]
+position = Vector2(239, 309)
+script = ExtResource("5_mo8cr")
+
+[node name="Line2D" type="Line2D" parent="Wave"]
+points = PackedVector2Array(113, 150)
+width = 5.435
+default_color = Color(0, 0.34902, 0.34902, 0.490196)
